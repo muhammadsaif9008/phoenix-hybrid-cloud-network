@@ -1,0 +1,10 @@
+add chain inet phoenix approved_replies
+add rule inet phoenix approved_replies ip saddr 10.30.10.10 ip daddr { 10.10.10.0/24, 10.60.10.0/24 } tcp sport 8080 tcp dport 1024-65535 tcp flags & (ack | rst) != 0 counter accept
+add rule inet phoenix approved_replies ip saddr 10.30.10.10 ip daddr { 10.10.10.0/24, 10.60.10.0/24 } icmp type echo-reply counter accept
+add rule inet phoenix approved_replies ip saddr 10.40.10.10 ip daddr 10.10.30.0/24 tcp sport 8080 tcp dport 1024-65535 tcp flags & (ack | rst) != 0 counter accept
+add rule inet phoenix approved_replies ip saddr 10.50.10.10 ip daddr 10.80.10.0/24 tcp sport 9090 tcp dport 1024-65535 tcp flags & (ack | rst) != 0 counter accept
+add rule inet phoenix approved_replies ip saddr 10.10.20.53 ip daddr @hq_clients meta l4proto { tcp, udp } th sport 53 th dport 1024-65535 counter accept
+add rule inet phoenix approved_replies ip saddr 10.10.20.53 ip daddr 10.20.3.4 meta l4proto { tcp, udp } th sport 53 th dport 1024-65535 counter accept
+add rule inet phoenix approved_replies ip saddr 10.20.3.4 ip daddr 10.10.20.53 meta l4proto { tcp, udp } th sport 53 th dport 1024-65535 counter accept
+insert rule inet phoenix forward jump approved_requests
+insert rule inet phoenix forward jump approved_replies

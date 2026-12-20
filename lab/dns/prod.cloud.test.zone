@@ -1,0 +1,6 @@
+$ORIGIN prod.cloud.test.
+$TTL 30
+@ IN SOA ns.prod.cloud.test. hostmaster.prod.cloud.test. 1 60 60 600 30
+@ IN NS ns.prod.cloud.test.
+ns IN A 10.20.3.4
+app IN A 10.30.10.10

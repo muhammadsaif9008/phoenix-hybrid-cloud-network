@@ -1,0 +1,74 @@
+sites:
+  budapest:
+    aggregate: 10.10.0.0/16
+    asn: 65010
+    routers: [hq1, hq2]
+    vlans:
+      employees: {id: 10, cidr: 10.10.10.0/24, gateway: 10.10.10.1, client: 10.10.10.10}
+      services: {id: 20, cidr: 10.10.20.0/24, gateway: 10.10.20.1, dns: 10.10.20.53}
+      developers: {id: 30, cidr: 10.10.30.0/24, gateway: 10.10.30.1, client: 10.10.30.10}
+      guests: {id: 40, cidr: 10.10.40.0/24, gateway: 10.10.40.1, client: 10.10.40.10}
+      management: {id: 80, cidr: 10.80.10.0/24, gateway: 10.80.10.1, client: 10.80.10.10}
+    router_interface_host_numbers: {hq1: 2, hq2: 3}
+  frankfurt:
+    aggregate: 10.60.0.0/16
+    asn: 65060
+    routers: [fra]
+    lan: {cidr: 10.60.10.0/24, gateway: 10.60.10.2, client: 10.60.10.10}
+  london:
+    aggregate: 10.70.0.0/16
+    asn: 65070
+    status: reserved optional site
+  azure_hub:
+    aggregate: 10.20.0.0/16
+    asn: 65515
+    routers: [azhub]
+    subnets:
+      firewall: 10.20.1.0/24
+      gateway: 10.20.2.0/24
+      resolver_inbound: 10.20.3.0/24
+      resolver_outbound: 10.20.4.0/24
+      management: 10.20.5.0/24
+    dns: 10.20.3.4
+  azure_spokes:
+    production: {aggregate: 10.30.0.0/16, subnet: 10.30.10.0/24, application: 10.30.10.10, database: 10.30.10.11}
+    development: {aggregate: 10.40.0.0/16, subnet: 10.40.10.0/24, application: 10.40.10.10}
+    shared: {aggregate: 10.50.0.0/16, subnet: 10.50.10.0/24, monitoring: 10.50.10.10}
+management:
+  aggregate: 10.80.0.0/16
+  tooling: 10.80.250.0/24
+transit:
+  aggregate: 10.250.0.0/16
+  underlay: {cidr: 10.250.250.0/24, hq1: 10.250.250.11, hq2: 10.250.250.12, azhub: 10.250.250.13, fra: 10.250.250.14}
+  trunk_bridge: 10.250.249.0/24
+  outside: {cidr: 10.250.248.0/24, azhub: 10.250.248.2, public: 10.250.248.10}
+  hq_ospf: {vlan: 250, cidr: 10.250.1.0/30, hq1: 10.250.1.1, hq2: 10.250.1.2}
+  hq_loopbacks: {hq1: 10.250.2.1/32, hq2: 10.250.2.2/32}
+  branch_bgp: {cidr: 10.250.1.4/30, hq1: 10.250.1.5, fra: 10.250.1.6}
+  branch_backup_bgp: {cidr: 10.250.1.8/30, hq2: 10.250.1.9, fra: 10.250.1.10}
+  vpn:
+    primary: {cidr: 10.250.0.0/30, hq1: 10.250.0.1, azhub: 10.250.0.2, xfrm_id: 101}
+    backup: {cidr: 10.250.0.4/30, hq2: 10.250.0.5, azhub: 10.250.0.6, xfrm_id: 102}
+dns:
+  office: {server: 10.10.20.53, mac: "02:50:00:00:20:53", zone: office.test, example: files.office.test}
+  azure: {server: 10.20.3.4, mac: "02:50:00:00:03:04", zones: [prod.cloud.test, shared.test], examples: [app.prod.cloud.test, monitoring.shared.test]}
+compose:
+  project: phoenix
+  service_names: [hq1, hq2, azhub, fra, employee, developer, guest, manager, branch, hqdns, azdns, prod, database, dev, shared, public]
+  container_names: "phoenix-<service>-1"
+  monitoring_services: [prometheus, grafana, alertmanager, telemetry]
+benchmarks:
+  json: evidence/benchmarks/results.json
+  csv: evidence/benchmarks/results.csv
+  schema:
+    test_id: string
+    scenario: string
+    trial: integer
+    detection_s: number or null
+    recovery_s: number or null
+    convergence_s: number or null
+    packet_loss_pct: number or null
+    interruption_s: number or null
+    success: boolean
+    environment: string
+    timestamp: ISO 8601 UTC string

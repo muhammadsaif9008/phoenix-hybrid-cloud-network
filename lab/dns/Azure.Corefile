@@ -1,0 +1,15 @@
+prod.cloud.test {
+    bind 10.20.3.4
+    errors
+    file /dns/prod.cloud.test.zone
+}
+shared.test {
+    bind 10.20.3.4
+    errors
+    file /dns/shared.test.zone
+}
+office.test {
+    bind 10.20.3.4
+    errors
+    forward . 10.10.20.53
+}

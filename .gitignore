@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+lab/.local/
+.terraform/
+azure/backend.tf
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.example.tfvars
+*.log
+crash.log
+automation/recovery/state/

@@ -1,0 +1,6 @@
+$ORIGIN office.test.
+$TTL 30
+@ IN SOA ns.office.test. hostmaster.office.test. 1 60 60 600 30
+@ IN NS ns.office.test.
+ns IN A 10.10.20.53
+files IN A 10.10.20.53

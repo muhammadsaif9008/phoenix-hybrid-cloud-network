@@ -1,0 +1,6 @@
+$ORIGIN shared.test.
+$TTL 30
+@ IN SOA ns.shared.test. hostmaster.shared.test. 1 60 60 600 30
+@ IN NS ns.shared.test.
+ns IN A 10.20.3.4
+monitoring IN A 10.50.10.10
