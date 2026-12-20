@@ -1,0 +1,75 @@
+name: Azure temporary deployment (disabled by default)
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [apply, destroy]
+        required: true
+      target:
+        type: choice
+        options: [dev, prod, shared]
+        required: true
+      metered_services:
+        type: boolean
+        default: false
+      confirmation:
+        description: Type APPROVED-TEMPORARY-DEPLOYMENT after verifying budget and cleanup.
+        required: true
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: phoenix-azure-${{ inputs.target }}
+  cancel-in-progress: false
+jobs:
+  change:
+    if: vars.PHOENIX_ENABLE_AZURE == 'true' && inputs.confirmation == 'APPROVED-TEMPORARY-DEPLOYMENT' && github.ref == 'refs/heads/main'
+    environment: phoenix-azure-approved
+    runs-on: ubuntu-latest
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_USE_AZUREAD: "true"
+      ARM_CLIENT_ID: ${{ vars.ARM_CLIENT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.ARM_SUBSCRIPTION_ID }}
+      ARM_TENANT_ID: ${{ vars.ARM_TENANT_ID }}
+      STATE_GROUP: ${{ vars.PHOENIX_STATE_RESOURCE_GROUP }}
+      STATE_STORAGE: ${{ vars.PHOENIX_STATE_STORAGE_ACCOUNT }}
+      STATE_CONTAINER: ${{ vars.PHOENIX_STATE_CONTAINER }}
+      TF_VAR_environment: ${{ inputs.target }}
+      TF_VAR_suffix: ${{ vars.PHOENIX_AZURE_SUFFIX }}
+      TF_VAR_enable_metered_services: ${{ inputs.metered_services }}
+      TF_VAR_office_peers: ${{ vars.PHOENIX_AZURE_OFFICE_PEERS || '{}' }}
+      TF_VAR_office_psks: ${{ secrets.PHOENIX_AZURE_OFFICE_PSKS || '{}' }}
+      OPERATION: ${{ inputs.operation }}
+    defaults:
+      run:
+        working-directory: azure
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+          terraform_wrapper: false
+      - name: Configure approved backend
+        run: |
+          : "${STATE_GROUP:?}" "${STATE_STORAGE:?}" "${STATE_CONTAINER:?}"
+          : "${ARM_CLIENT_ID:?}" "${ARM_SUBSCRIPTION_ID:?}" "${ARM_TENANT_ID:?}" "${TF_VAR_suffix:?}"
+          cp backend.azurerm.tf.example backend.tf
+          terraform init -input=false \
+            -backend-config="resource_group_name=$STATE_GROUP" \
+            -backend-config="storage_account_name=$STATE_STORAGE" \
+            -backend-config="container_name=$STATE_CONTAINER" \
+            -backend-config="key=phoenix/$TF_VAR_environment.tfstate"
+      - name: Plan scoped change without persisting a sensitive artifact
+        run: |
+          if [ "$OPERATION" = destroy ]; then
+            terraform plan -destroy -input=false -out=change.tfplan
+          else
+            terraform plan -input=false -out=change.tfplan
+          fi
+      - name: Apply approved plan
+        run: terraform apply -input=false change.tfplan
+      - name: Remove local plan
+        if: always()
+        run: rm -f change.tfplan
