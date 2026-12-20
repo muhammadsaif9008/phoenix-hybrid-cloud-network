@@ -1,0 +1,10 @@
+flowchart LR
+  HQ["Budapest HQ and data centre"] ===|"Primary and backup VPN"| HUB["Hub: local emulator or Azure"]
+  FRA["Frankfurt: fra"] --> HQ
+  LON["London: reserved, no link"]
+  HUB --> PROD["Production"]
+  HUB --> DEV["Development"]
+  HUB --> SHARED["Shared services"]
+  LAB["Permanent isolated lab"] --> ARCH["Reviewed evidence export"]
+  AZ["Temporary approved Azure"] --> ARCH
+  ARCH --> PAGES["GitHub Pages and offline copy"]

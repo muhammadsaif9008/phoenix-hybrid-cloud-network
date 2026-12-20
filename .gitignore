@@ -13,3 +13,16 @@ azure/backend.tf
 *.log
 crash.log
 automation/recovery/state/
+.DS_Store
+node_modules/
+*.tar.gz
+*.tfvars.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.pcap
+*.pcapng
+/site/docs/

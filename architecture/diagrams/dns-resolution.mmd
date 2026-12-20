@@ -1,0 +1,8 @@
+flowchart LR
+  HQ["HQ client"] --> D["hqdns / CoreDNS 10.10.20.53"]
+  D -->|"prod.cloud.test / shared.test"| I["azdns locally / inbound 10.20.3.4"]
+  I --> P["Linked cloud private zones"]
+  A["Cloud client"] --> O["Azure resolver / outbound rules"]
+  O -->|"office.test only"| D
+  D --> Z["Local office.test authority"]
+  A --> P

@@ -1,0 +1,14 @@
+flowchart TD
+  S["Detect isolated fault and record incident"] --> Q{"Routing fault?"}
+  Q -->|Yes| R["BGP / OSPF selects reachable path"]
+  Q -->|No| P{"Allowlisted action approved?"}
+  R --> V{"Sustained service probes pass?"}
+  P -->|No| E["Escalate; preserve evidence"]
+  P -->|Yes| C["Check stop, attempts and cooldown"]
+  C -->|"Allowed"| A["Run allowlisted hqdns restart"]
+  C -->|"Not allowed"| E
+  A --> V
+  V -->|Yes| L["Record timeline and validate stability"]
+  V -->|No| E
+  A -->|"Failed change"| RB["Rollback then escalate"]
+  RB --> E

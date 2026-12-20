@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Project Phoenix: a hybrid cloud landing zone design with controlled network recovery and a measured-evidence portfolio.">
+<title>Project Phoenix | Hybrid cloud networking</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/phoenix.svg" type="image/svg+xml">
+<script src="js/config.js" defer></script>
+<script src="js/evidence.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap bar"><a href="#home" class="brand"><span aria-hidden="true">⬡</span> PHOENIX</a><span class="edition">ENGINEERING PORTFOLIO / 01</span></div>
+<nav class="wrap" aria-label="Sections"><a href="#home">Home</a><a href="#problem">Business Problem</a><a href="#architecture">Architecture</a><a href="#azure">Azure Implementation</a><a href="#hybrid">Hybrid Networking</a><a href="#automation">Automation</a><a href="#security">Security</a><a href="#monitoring">Monitoring</a><a href="#failure">Failure Demonstration</a><a href="#performance">Performance</a><a href="#cost">Cost Analysis</a><a href="#documentation">Documentation</a><a href="#source">Source Code</a><a href="#about">About the Engineer</a></nav>
+</header>
+<main id="main" class="wrap">
+<section id="home" class="hero" aria-labelledby="title">
+<p class="eyebrow">HYBRID CLOUD NETWORKING</p>
+<h1 id="title">Project Phoenix</h1>
+<p class="lead">Private cloud connectivity designed to survive a path failure.</p>
+<p>A hub-and-spoke landing zone design, an isolated lab plan and a portfolio that separates real evidence from simulation.</p>
+<div class="controls"><a class="cta" href="#architecture">Explore the topology</a><a href="#performance">View benchmark status</a></div>
+<ul class="hero-facts"><li><strong>3 environments</strong><span>Local, temporary Azure, public site</span></li><li><strong>2 routing paths</strong><span>Preferred and backup design</span></li><li><strong>€0 target</strong><span>Recurring cloud spend</span></li></ul>
+</section>
+<div class="sections"><section id="problem" aria-labelledby="problem-title"><p class="eyebrow">01 / PHOENIX</p><h2 id="problem-title">Business Problem</h2><p>Phoenix Global Technologies is moving private services from Budapest HQ to Azure while preserving Frankfurt branch access. A single failed route, inconsistent policies and manual response threaten service continuity.</p><p><strong>Design goal:</strong> keep approved traffic flowing on a backup path without widening access, then show exactly what happened with repeatable evidence.</p></section>
+<section id="architecture" aria-labelledby="architecture-title"><p class="eyebrow">02 / PHOENIX</p><h2 id="architecture-title">Architecture</h2><p>Select a device or switch paths. This diagram is an explanatory design, not a live network view.</p>
+<div class="controls" aria-label="Routing path"><button id="primary" type="button" aria-pressed="true">Primary path</button><button id="backup" type="button" aria-pressed="false">Backup path</button></div>
+<div class="network" data-path="primary">
+<svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
+<path class="aux" d="M67 217Q105 82 200 43 M67 217L200 130 M333 130V43 M333 130V217"/>
+<path class="primary" d="M67 130L200 43L333 130"/>
+<path class="backup" d="M67 130L200 130H333"/>
+</svg>
+<button data-device="hq" class="hq" type="button" aria-pressed="true">Budapest HQ</button>
+<button data-device="primary" class="edge-a" type="button" aria-pressed="false">hq1</button>
+<button data-device="backup" class="edge-b" type="button" aria-pressed="false">hq2</button>
+<button data-device="hub" class="hub" type="button" aria-pressed="false">azhub</button>
+<button data-device="prod" class="prod" type="button" aria-pressed="false">Prod spoke</button>
+<button data-device="shared" class="shared" type="button" aria-pressed="false">Dev / Shared</button>
+<button data-device="branch" class="branch" type="button" aria-pressed="false">fra</button>
+</div>
+<div class="note" aria-live="polite"><strong id="device-title">Budapest HQ</strong><p id="device-detail">10.10.0.0/16 · AS65010 · departmental VLANs and redundant first-hop routing.</p><p id="path-status">Preferred: HQ → hq1 → azhub → production.</p></div></section>
+<section id="azure" aria-labelledby="azure-title"><p class="eyebrow">03 / PHOENIX</p><h2 id="azure-title">Azure Implementation</h2><p>The proposed landing zone uses hub-and-spoke VNets, peering, NSGs, route tables, private endpoints and Private DNS Resolver. VPN Gateway and Firewall are optional where costs and credit coverage permit.</p><p class="note">Designed but not deployed. No portal exports or real deployment evidence are included. Mock validation, when available, is separate from Azure deployment.</p></section>
+<section id="hybrid" aria-labelledby="hybrid-title"><p class="eyebrow">04 / PHOENIX</p><h2 id="hybrid-title">Hybrid Networking</h2><p>Budapest hq1/hq2 (AS65010) peer with azhub (AS65515) over IPsec. Frankfurt fra (AS65060) peers with both HQ routers; London (AS65070) is reserved. OSPF serves internal HQ reachability; BGP exchanges only approved prefixes over IPsec. Compare forward and return next hops before calling failover healthy.</p></section>
+<section id="automation" aria-labelledby="automation-title"><p class="eyebrow">05 / PHOENIX</p><h2 id="automation-title">Automation</h2><p>Detect and log a fault → classify it → let routing converge → verify service. For known service faults only, use a reviewed allowlist, dry-run, stop switch, cooldown and bounded retries. Roll back failed changes or escalate.</p><p>The local controller can restart hqdns for the approved fault, verify through both resolvers, and roll back or escalate if verification fails.</p></section>
+<section id="security" aria-labelledby="security-title"><p class="eyebrow">06 / PHOENIX</p><h2 id="security-title">Security</h2><p>Approved users reach designated services, not entire networks. Development cannot reach the production database; guest and public traffic cannot reach internal services. Restrict administration to approved management hosts and keep private DNS forwarding scoped by zone.</p></section>
+<section id="monitoring" aria-labelledby="monitoring-title"><p class="eyebrow">07 / PHOENIX</p><h2 id="monitoring-title">Monitoring</h2><p><strong>Simulated workflow · not live telemetry.</strong> Inspect the dashboard signals. The capture below is recorded evidence, not live.</p><label for="signal">Dashboard signal</label> <select id="signal"><option value="routing">Routing</option><option value="dns">DNS</option><option value="app">Application</option><option value="hosts">Hosts</option></select><p class="note" id="signal-detail" aria-live="polite">Compare tunnel availability, BGP state, latency, packet loss and throughput. Look for an alternate next hop after a fault.</p><figure><a href="docs/evidence/screenshots/grafana-local.png"><img loading="lazy" src="docs/evidence/screenshots/grafana-local.png" alt="Recorded Grafana dashboard for the local Phoenix lab"></a><figcaption>Measured in Docker on a Linux x86-64 VM (not MacBook, not Azure).</figcaption></figure></section>
+<section id="failure" aria-labelledby="failure-title"><p class="eyebrow">08 / PHOENIX</p><h2 id="failure-title">Failure Demonstration</h2><p><strong>Simulated failover · not a recording or a benchmark.</strong> Step through the FT-01 design; no durations or success measurements are implied. The replay updates the routing path in Architecture.</p><div class="controls"><button type="button" id="step">Next replay step</button><button type="button" id="reset">Reset replay</button></div><p id="replay" class="note" aria-live="polite">1 / 4 — Healthy baseline: preferred path selected.</p>
+<p>Recorded incidents (not videos): <a href="docs/evidence/incident-reports/0191457fa6874e3eaf7899200db57d01.json">FT-03 DNS recovery</a> · <a href="docs/evidence/incident-reports/fc2082190f1942ca8e751175d5e24657.json">FT-09 rollback and escalation</a>. Measured in Docker on a Linux x86-64 VM (not MacBook, not Azure).</p><details><summary>Demonstration videos</summary><p id="video-pending">No recordings published. Approved local video and caption files can be added to the release.</p><div id="videos"></div></details></section>
+<section id="performance" aria-labelledby="performance-title"><p class="eyebrow">09 / PHOENIX</p><h2 id="performance-title">Performance</h2><p><strong>Measured in Docker on a Linux x86-64 VM (not MacBook, not Azure).</strong> Five FT-01 trials averaged 2.995 s detection, 4.184 s HTTP recovery and 3.605 s convergence. Mean fault-window ICMP loss was 43.083%: the transition was not lossless.</p>
+<figure><a href="docs/evidence/benchmarks/primary-failover.png"><img loading="lazy" src="docs/evidence/benchmarks/primary-failover.png" alt="Recorded FT-01 primary failover trials and baseline"></a><figcaption>Recorded FT-01 baseline and fault results. Not live.</figcaption></figure><p id="metric-status" class="note" role="status">Loading benchmark data…</p>
+<div id="results" hidden>
+<div class="controls"><label>Environment <select id="environment"><option value="all">All</option><option value="local">Local</option><option value="azure">Azure</option></select></label>
+<label>Metric <select id="metric"><option value="detection_s">Detection (s)</option><option value="recovery_s">Recovery (s)</option><option value="convergence_s">Convergence (s)</option><option value="packet_loss_pct">Packet loss (%)</option><option value="interruption_s">Interruption (s)</option></select></label></div>
+<p id="summary" aria-live="polite"></p><ul id="chart" class="chart"></ul>
+<details><summary>Show selected trials table</summary><div class="table-scroll" role="region" aria-label="Selected trials, horizontally scrollable" tabindex="0"><table><caption>Filtered trials · selected metric</caption><thead><tr><th scope="col">Test / trial</th><th scope="col">Scenario</th><th scope="col">Environment</th><th scope="col">Value</th><th scope="col">Outcome</th><th scope="col">Timestamp (UTC)</th></tr></thead><tbody id="trial-rows"></tbody></table></div></details></div></section>
+<section id="cost" aria-labelledby="cost-title"><p class="eyebrow">10 / PHOENIX</p><h2 id="cost-title">Cost Analysis</h2><p>Compare what stays online with what is expressly time-limited. Verify Azure prices, controls and credit coverage at time of deployment; alerts are not spending caps.</p><label for="cost-mode">Compare environment</label> <select id="cost-mode"><option value="local">Local lab</option><option value="azure">Temporary Azure</option><option value="pages">GitHub Pages</option></select><p class="note" id="cost-detail" aria-live="polite">Local lab: €0 recurring cloud spend target; existing hardware, power and optional disk costs are separate.</p></section>
+<section id="documentation" aria-labelledby="documentation-title"><p class="eyebrow">11 / PHOENIX</p><h2 id="documentation-title">Documentation</h2><p>Download the engineering handbook, hardware assessment, preservation plan and diagram sources. Documents are provided as Markdown or Mermaid so they can be preserved with the offline release.</p>
+<ul class="doc-list"><li><a download href="docs/documentation/executive-summary.md">Executive summary</a></li><li><a download href="docs/documentation/high-level-design.md">High-level design</a></li><li><a download href="docs/documentation/low-level-design.md">Low-level design</a></li><li><a download href="docs/documentation/ip-addressing-plan.md">IP addressing</a></li><li><a download href="docs/documentation/routing-design.md">Routing design</a></li><li><a download href="docs/documentation/dns-design.md">DNS design</a></li><li><a download href="docs/documentation/security-policy-matrix.md">Security matrix</a></li><li><a download href="docs/documentation/architecture-decision-records.md">Decision records</a></li><li><a download href="docs/documentation/installation/README.md">Implementation guide</a></li><li><a download href="docs/documentation/testing-and-validation-report.md">Testing and acceptance</a></li><li><a download href="docs/documentation/incident-report.md">Incident report</a></li><li><a download href="docs/documentation/disaster-recovery/README.md">Disaster recovery</a></li><li><a download href="docs/documentation/cost-analysis/README.md">Cost analysis</a></li><li><a download href="docs/documentation/maintenance-guide.md">Maintenance</a></li><li><a download href="docs/documentation/troubleshooting/README.md">Troubleshooting</a></li><li><a download href="docs/documentation/phase-0/feasibility.md">Hardware assessment</a></li><li><a download href="docs/documentation/preservation-strategy.md">Four-year preservation</a></li><li><a download href="docs/architecture/high-level-design/README.md">HLD with diagrams</a></li><li><a download href="docs/architecture/low-level-design/README.md">LLD with diagrams</a></li></ul></section>
+<section id="source" aria-labelledby="source-title"><p class="eyebrow">12 / PHOENIX</p><h2 id="source-title">Source Code</h2><p>Repository: <code>phoenix-hybrid-cloud-network</code>. <a id="repository" hidden>View on GitHub</a><span id="source-pending">A canonical GitHub link will be available after the repository is published.</span></p></section>
+<section id="about" aria-labelledby="about-title"><p class="eyebrow">13 / PHOENIX</p><h2 id="about-title">About the Engineer</h2><p>Designed as a portfolio for a Computer Science Engineering student specializing in cloud computing and networking, with CCNA foundations. Focus: cloud/hybrid networking, network automation and network security, for internships and graduate roles in Hungary and Europe.</p></section></div>
+<noscript><p class="note">JavaScript is required for route switches, replay and benchmark loading. Documentation downloads still work.</p></noscript>
+</main>
+<footer class="wrap">Phoenix Global Technologies is fictional. Simulated and recorded content is not live. <a href="#home">Back to top</a></footer>
+</body>
+</html>

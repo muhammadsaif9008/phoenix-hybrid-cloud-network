@@ -1,0 +1,50 @@
+name: Publish Phoenix portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: phoenix-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: make test-site site-data site-docs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check whether Pages is enabled
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type' > "$RUNNER_TEMP/pages-mode" 2> "$RUNNER_TEMP/pages-error"; then
+            test "$(cat "$RUNNER_TEMP/pages-mode")" = workflow
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          elif grep -q 'HTTP 404' "$RUNNER_TEMP/pages-error"; then
+            echo "::warning::Enable GitHub Actions under Settings > Pages, then rerun this workflow."
+          else
+            cat "$RUNNER_TEMP/pages-error"
+            exit 1
+          fi
+      - uses: actions/deploy-pages@v4
+        if: steps.pages.outputs.enabled == 'true'
+        id: deployment

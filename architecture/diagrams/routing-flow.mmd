@@ -1,0 +1,9 @@
+flowchart LR
+  C["HQ employee"] --> V["First-hop virtual gateway"]
+  V ==>|"Preferred"| A["hq1"]
+  V -.->|"Standby"| B["hq2"]
+  A -.->|"OSPF path if hq1 remains VRRP master"| B
+  A ==>|"Primary IPsec / BGP"| H["Hub selection and route policy"]
+  B -.->|"Backup IPsec / BGP"| H
+  H --> APP["prod TCP 8080"]
+  APP -.->|"Validate return FIB"| H

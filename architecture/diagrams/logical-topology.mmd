@@ -1,0 +1,12 @@
+flowchart LR
+  LAN["HQ VLANs 10 / 20 / 30 / 40 / 80"] --> A["hq1: AS65010"]
+  LAN --> B["hq2: AS65010"]
+  A <-->|"OSPF underlay / gateway redundancy"| B
+  A <-->|"10.250.0.0/30"| H["azhub: AS65515"]
+  B <-->|"10.250.0.4/30"| H
+  F["fra: AS65060"] <-->|"10.250.1.4/30"| A
+  F <-->|"10.250.1.8/30"| B
+  L["London AS65070: reserved, no tunnel"]
+  H --> S["Prod / Dev / Shared: 10.30 / 10.40 / 10.50"]
+  M["Management: 10.80.10.0/24"] -.-> A
+  M -.-> B

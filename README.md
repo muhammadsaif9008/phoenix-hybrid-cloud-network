@@ -4,6 +4,15 @@ Project Phoenix models a fictional enterprise migrating to a hybrid cloud.
 The repeatable Docker lab is independent of Azure, and Terraform checks use
 only mocked providers. No Azure infrastructure was provisioned.
 
+## Engineering and portfolio
+
+- [MacBook M3 feasibility](documentation/phase-0/feasibility.md) — 8 GB RAM and about 6 GB free; free disk space before installing.
+- [High-level design](architecture/high-level-design/README.md) and [low-level design](architecture/low-level-design/README.md) — nine architecture diagrams.
+- [Implementation guide](documentation/installation/README.md), [test report and acceptance](documentation/testing-and-validation-report.md), and [four-year preservation plan](documentation/preservation-strategy.md).
+- [Career pack, interviews and video scripts](career/README.md).
+
+Run `make preview-site` and open `http://localhost:8000/` for the interactive portfolio. Benchmarks were **measured in Docker on a Linux x86-64 VM (not MacBook, not Azure)**. See [site publishing instructions](site/README.md) for refreshing exports and hosting the site.
+
 ## Reproduce the lab
 
 Use [Phase 0](lab/topology/phase-0.md) to check resources and host prerequisites.
@@ -51,7 +60,7 @@ example values after the successful rebuild; it is not scraped as live data.
 
 Review [recovery controls](automation/recovery/README.md) before opting in to
 remediation. [Benchmarks](evidence/benchmarks/) report local Linux Docker trials;
-the [Grafana capture](evidence/screenshots/) is also local, not Azure or M3. Offline
+the [Grafana capture](evidence/screenshots/grafana-local.png), [FT-01 chart](evidence/benchmarks/primary-failover.png), and [FT-03/FT-09 incidents](evidence/incident-reports/) share that scope. FT-01 (five trials) averaged 2.995 s detection, 4.184 s HTTP recovery and 3.605 s route convergence. Offline
 `make terraform-check` runs formatting, provider schema validation and
 mock-provider tests; see the [Azure notes](azure/README.md) for the separation
 between validation and any future independently approved deployment.

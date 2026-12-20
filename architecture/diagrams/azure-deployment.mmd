@@ -1,0 +1,13 @@
+flowchart LR
+  HQ["Site VPN peers"] <--> G["VPN Gateway: AS65515 / GatewaySubnet 10.20.2.0/24"]
+  subgraph HUB["Hub VNet 10.20.0.0/16"]
+    G
+    FW["Azure Firewall: optional / 10.20.1.0/24"]
+    IN["DNS inbound 10.20.3.4"]
+    OUT["DNS outbound 10.20.4.0/24"]
+  end
+  HUB <-->|"Gateway transit where approved"| P["Prod VNet + NSGs + private endpoint"]
+  HUB <-->|"Peering"| D["Dev VNet + NSGs"]
+  HUB <-->|"Peering"| S["Shared VNet + NSGs"]
+  IN --> Z["Linked private DNS zones"]
+  OUT --> HQ

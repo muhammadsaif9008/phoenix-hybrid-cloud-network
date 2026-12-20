@@ -1,0 +1,15 @@
+test_id,scenario,trial,detection_s,recovery_s,convergence_s,packet_loss_pct,interruption_s,success,environment,timestamp
+FT-01,Primary VPN tunnel unavailable,1,3.374,4.474,3.93,47.059,3.233,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:24:06.584170+00:00
+FT-01,Primary VPN tunnel unavailable,2,3.226,4.349,3.815,42.105,2.525,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:24:16.872143+00:00
+FT-01,Primary VPN tunnel unavailable,3,3.229,4.608,3.945,45.0,2.582,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:24:29.457461+00:00
+FT-01,Primary VPN tunnel unavailable,4,2.507,3.606,3.044,43.75,2.145,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:24:40.271177+00:00
+FT-01,Primary VPN tunnel unavailable,5,2.637,3.884,3.29,37.5,2.309,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:24:50.064350+00:00
+FT-02,Primary router unavailable,1,0.798,1.945,1.377,0.0,0.0,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:25:00.119481+00:00
+FT-03,DNS service unavailable,1,1.641,4.946,,0.0,0.0,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:25:12.328496+00:00
+FT-04,Increased network latency,1,5.958,12.48,,0.0,0.5,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:25:20.771875+00:00
+FT-05,Application service unavailable,1,6.026,14.61,,34.545,6.71,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:25:36.754020+00:00
+FT-06,Both network paths unavailable,1,7.746,14.286,10.402,54.902,9.44,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:25:55.078936+00:00
+FT-07,Primary connection restored,1,,3.127,3.127,0.0,0.0,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:26:12.732229+00:00
+FT-08,Known MTU configuration deviation,1,7.336,13.648,,0.0,0.0,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:26:23.582962+00:00
+FT-09,Recovery verification unsuccessful,1,1.522,,,0.0,0.0,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:26:40.623686+00:00
+FT-10,Infrastructure rebuilt,1,3.716,20.392,,41.667,10.867,True,"Linux x86_64, Docker Compose local emulation; not Azure or macOS",2026-12-20T16:26:52.918620+00:00

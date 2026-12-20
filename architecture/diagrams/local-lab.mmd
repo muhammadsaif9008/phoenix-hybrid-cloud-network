@@ -1,0 +1,13 @@
+flowchart TB
+  MAC["M3 arm64: planned path, unverified"]
+  VM["Linux x86-64 VM: measured"]
+  subgraph LINUX["Dedicated Linux Docker environment"]
+    CL["Docker Compose + Engine"] --> F["FRR routers and VLAN bridges"]
+    CL --> VPN["strongSwan + Linux XFRM"]
+    CL --> DNS["CoreDNS and test services"]
+    CL --> FW["nftables boundaries"]
+    CL -.-> OBS["Optional staged monitoring"]
+  end
+  MAC -.-> LINUX
+  VM --> LINUX
+  SSD["SSD headroom or external SSD"] -.-> LINUX

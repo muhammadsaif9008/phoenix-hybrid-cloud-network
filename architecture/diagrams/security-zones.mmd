@@ -1,0 +1,8 @@
+flowchart LR
+  E["Employees"] -->|"TCP 8080"| P["Production app"]
+  D["Developers"] -->|"TCP 8080"| T["Dev app"]
+  T --x|"Deny"| DB["Private production DB"]
+  G["Guests"] --x|"Deny"| CORE["Internal network"]
+  I["Public internet"] --x|"Deny"| DB
+  M["manager"] -->|"TCP 9090"| EDGE["shared"]
+  MON["Monitoring collector"] -->|"Scoped HTTP probe"| EXP["prod TCP 8080"]

@@ -1,0 +1,9 @@
+flowchart LR
+  T["Routers / tunnel / DNS / app / host signals"] --> P["Local Prometheus"]
+  P --> G["Grafana OSS"]
+  P --> A["Alertmanager"]
+  A --> R["Python incident workflow"]
+  R --> GATE["Dry-run / allowlist / stop / cooldown"]
+  GATE --> AN["Approved recovery action; Ansible manual option"]
+  AN --> V["Probe, log, rollback or escalate"]
+  V --> E["Redacted evidence export"]
