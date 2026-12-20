@@ -1,0 +1,348 @@
+{
+  "title": "Project Phoenix | local live lab",
+  "uid": "phoenix-network",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Router availability",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_router_up",
+          "legendFormat": "{{router}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "BGP neighbours",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 8,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_bgp_peer_up",
+          "legendFormat": "{{router}} to {{peer}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "VPN child SAs",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 16,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_vpn_up",
+          "legendFormat": "{{tunnel}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Production latency",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 0,
+        "y": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_latency_ms",
+          "legendFormat": "Employee to production"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Packet loss",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 8,
+        "y": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_packet_loss_pct",
+          "legendFormat": "ICMP loss"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Interface throughput",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 16,
+        "y": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "8 * rate(phoenix_interface_bytes_total[30s])",
+          "legendFormat": "{{router}} {{link}} {{direction}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Utilisation (100 Mbps reference)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 0,
+        "y": 14
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * 8 * rate(phoenix_interface_bytes_total{link=~\"vpn.*\"}[30s]) / 100000000",
+          "legendFormat": "{{router}} {{link}} {{direction}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Router CPU",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 8,
+        "y": 14
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_cpu_percent",
+          "legendFormat": "{{router}}"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Router memory",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 16,
+        "y": 14
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_memory_percent",
+          "legendFormat": "{{router}}"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "DNS availability",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 0,
+        "y": 21
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_dns_up",
+          "legendFormat": "Cloud zone via HQ"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Application availability",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 8,
+        "y": 21
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_application_up",
+          "legendFormat": "Production HTTP"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Recovery reports",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "phoenix-prom"
+      },
+      "gridPos": {
+        "w": 8,
+        "h": 7,
+        "x": 16,
+        "y": 21
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "phoenix_recovery_reports",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    }
+  ]
+}

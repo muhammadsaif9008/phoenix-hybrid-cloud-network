@@ -1,0 +1,19 @@
+---
+- name: Check or recover Phoenix DNS on its Docker host
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    phoenix_root: "{{ playbook_dir }}/../.."
+    phoenix_apply: false
+  tasks:
+    - name: Run the guarded DNS recovery controller
+      ansible.builtin.command:
+        argv: "{{ ['python3', 'automation/python/recover.py'] + (['--apply'] if phoenix_apply | bool and not ansible_check_mode else []) }}"
+        chdir: "{{ phoenix_root }}"
+      register: phoenix_recovery
+      check_mode: false
+      changed_when: phoenix_apply | bool and not ansible_check_mode and 'status=recovered' in phoenix_recovery.stderr
+    - name: Show the incident report location
+      ansible.builtin.debug:
+        msg: "{{ phoenix_recovery.stdout | default('No DNS incident', true) }}"

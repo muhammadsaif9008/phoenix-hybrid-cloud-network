@@ -1,0 +1,27 @@
+groups:
+  - name: phoenix
+    rules:
+      - alert: PhoenixTelemetryStale
+        expr: absent(phoenix_collected_timestamp_seconds) or (time() - phoenix_collected_timestamp_seconds > 15)
+        labels: {severity: warning}
+        annotations: {summary: "The local collector is stopped or stale."}
+      - alert: PhoenixHybridLatency
+        expr: phoenix_latency_ms > 75
+        labels: {severity: warning}
+        annotations: {summary: "Employee to production average RTT exceeds 75 ms."}
+      - alert: PhoenixProductionUnavailable
+        expr: phoenix_application_up == 0
+        labels: {severity: warning}
+        annotations: {summary: "The employee HTTP probe cannot reach production."}
+      - alert: PhoenixBothPathsUnavailable
+        expr: sum(phoenix_bgp_peer_up{router="azhub"}) == 0
+        labels: {severity: critical}
+        annotations: {summary: "Both VPN BGP adjacencies are unavailable; escalate to an operator."}
+      - alert: PhoenixDNSUnavailable
+        expr: phoenix_dns_up == 0
+        labels: {severity: warning}
+        annotations: {summary: "The private cloud zone query via HQ failed."}
+      - alert: PhoenixTunnelMTUDrift
+        expr: phoenix_primary_mtu > 0 and phoenix_primary_mtu != 1400
+        labels: {severity: warning}
+        annotations: {summary: "Primary XFRM MTU differs from its approved 1400-byte baseline."}
