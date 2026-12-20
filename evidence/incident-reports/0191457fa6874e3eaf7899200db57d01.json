@@ -1,0 +1,10 @@
+{
+  "incident_id": "0191457fa6874e3eaf7899200db57d01",
+  "component": "hqdns",
+  "detected_at": "2026-12-20T16:25:16.173435+00:00",
+  "status": "recovered",
+  "attempts": 1,
+  "rollback": "not_required",
+  "finished_at": "2026-12-20T16:25:17.725420+00:00",
+  "details": "Confirmed a successful query through both resolvers."
+}

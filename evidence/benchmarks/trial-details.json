@@ -1,0 +1,128 @@
+[
+  {
+    "test_id": "FT-01",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "icmp_sent": 17,
+    "icmp_lost": 8,
+    "http_requests": 15
+  },
+  {
+    "test_id": "FT-01",
+    "trial": 2,
+    "baseline_packet_loss_pct": 0.0,
+    "icmp_sent": 19,
+    "icmp_lost": 8,
+    "http_requests": 16
+  },
+  {
+    "test_id": "FT-01",
+    "trial": 3,
+    "baseline_packet_loss_pct": 0.0,
+    "icmp_sent": 20,
+    "icmp_lost": 9,
+    "http_requests": 16
+  },
+  {
+    "test_id": "FT-01",
+    "trial": 4,
+    "baseline_packet_loss_pct": 0.0,
+    "icmp_sent": 16,
+    "icmp_lost": 7,
+    "http_requests": 13
+  },
+  {
+    "test_id": "FT-01",
+    "trial": 5,
+    "baseline_packet_loss_pct": 0.0,
+    "icmp_sent": 16,
+    "icmp_lost": 6,
+    "http_requests": 13
+  },
+  {
+    "test_id": "FT-02",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "icmp_sent": 11,
+    "icmp_lost": 0,
+    "http_requests": 11
+  },
+  {
+    "test_id": "FT-03",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "incident_report": "evidence/incident-reports/0191457fa6874e3eaf7899200db57d01.json",
+    "icmp_sent": 22,
+    "icmp_lost": 0,
+    "http_requests": 22
+  },
+  {
+    "test_id": "FT-04",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "injected_delay_ms": 125,
+    "alertname": "PhoenixHybridLatency",
+    "severity": "warning",
+    "alert_rtt_ms": 125.158,
+    "icmp_sent": 50,
+    "icmp_lost": 0,
+    "http_requests": 42
+  },
+  {
+    "test_id": "FT-05",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "alertname": "PhoenixProductionUnavailable",
+    "severity": "warning",
+    "icmp_sent": 55,
+    "icmp_lost": 19,
+    "http_requests": 48
+  },
+  {
+    "test_id": "FT-06",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "alertname": "PhoenixBothPathsUnavailable",
+    "severity": "critical",
+    "icmp_sent": 51,
+    "icmp_lost": 28,
+    "http_requests": 42
+  },
+  {
+    "test_id": "FT-07",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "icmp_sent": 17,
+    "icmp_lost": 0,
+    "http_requests": 16
+  },
+  {
+    "test_id": "FT-08",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "alertname": "PhoenixTunnelMTUDrift",
+    "severity": "warning",
+    "icmp_sent": 57,
+    "icmp_lost": 0,
+    "http_requests": 57
+  },
+  {
+    "test_id": "FT-09",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "incident_report": "evidence/incident-reports/fc2082190f1942ca8e751175d5e24657.json",
+    "escalation_s": 7.931,
+    "icmp_sent": 34,
+    "icmp_lost": 0,
+    "http_requests": 34
+  },
+  {
+    "test_id": "FT-10",
+    "trial": 1,
+    "baseline_packet_loss_pct": 0.0,
+    "provisioning_s": 16.674,
+    "icmp_sent": 72,
+    "icmp_lost": 30,
+    "http_requests": 65
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "FT-01": {
+    "trials": 5,
+    "successful_trials_pct": 100,
+    "mean_detection_s": 2.995,
+    "mean_recovery_s": 4.184,
+    "mean_convergence_s": 3.605,
+    "mean_packet_loss_pct": 43.083,
+    "mean_interruption_s": 2.559
+  },
+  "FT-02": {
+    "trials": 1,
+    "successful_trials_pct": 100,
+    "mean_detection_s": 0.798,
+    "mean_recovery_s": 1.945,
+    "mean_convergence_s": 1.377,
+    "mean_packet_loss_pct": 0.0,
+    "mean_interruption_s": 0.0
+  },
+  "FT-03": {
+    "trials": 1,
+    "successful_trials_pct": 100,
+    "mean_detection_s": 1.641,
+    "mean_recovery_s": 4.946,
+    "mean_convergence_s": null,
+    "mean_packet_loss_pct": 0.0,
+    "mean_interruption_s": 0.0
+  },
+  "FT-04": {
+    "trials": 1,
+    "successful_trials_pct": 100,
+    "mean_detection_s": 5.958,
+    "mean_recovery_s": 12.48,
+    "mean_convergence_s": null,
+    "mean_packet_loss_pct": 0.0,
+    "mean_interruption_s": 0.5
+  },
+  "FT-05": {
+    "trials": 1,
+    "successful_trials_pct": 100,
+    "mean_detection_s": 6.026,
+    "mean_recovery_s": 14.61,
+    "mean_convergence_s": null,
+    "mean_packet_loss_pct": 34.545,
+    "mean_interruption_s": 6.71
+  },
+  "FT-06": {
+    "trials": 1,
+    "successful_trials_pct": 100,
+    "mean_detection_s": 7.746,
+    "mean_recovery_s": 14.286,
+    "mean_convergence_s": 10.402,
+    "mean_packet_loss_pct": 54.902,
+    "mean_interruption_s": 9.44
+  },
+  "FT-07": {
+    "trials": 1,
+    "successful_trials_pct": 100,
+    "mean_detection_s": null,
+    "mean_recovery_s": 3.127,
+    "mean_convergence_s": 3.127,
+    "mean_packet_loss_pct": 0.0,
+    "mean_interruption_s": 0.0
+  },
+  "FT-08": {
+    "trials": 1,
+    "successful_trials_pct": 100,
+    "mean_detection_s": 7.336,
+    "mean_recovery_s": 13.648,
+    "mean_convergence_s": null,
+    "mean_packet_loss_pct": 0.0,
+    "mean_interruption_s": 0.0
+  },
+  "FT-09": {
+    "trials": 1,
+    "successful_trials_pct": 100,
+    "mean_detection_s": 1.522,
+    "mean_recovery_s": null,
+    "mean_convergence_s": null,
+    "mean_packet_loss_pct": 0.0,
+    "mean_interruption_s": 0.0
+  },
+  "FT-10": {
+    "trials": 1,
+    "successful_trials_pct": 100,
+    "mean_detection_s": 3.716,
+    "mean_recovery_s": 20.392,
+    "mean_convergence_s": null,
+    "mean_packet_loss_pct": 41.667,
+    "mean_interruption_s": 10.867
+  }
+}

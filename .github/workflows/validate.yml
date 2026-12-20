@@ -1,0 +1,27 @@
+name: Validate Phoenix offline
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  terraform-mock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+          terraform_wrapper: false
+      - run: make terraform-check
+  local-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f lab/compose.yaml config -q
+      - run: docker compose -f monitoring/compose.yaml config -q
+      - run: make unit
+      - run: make evidence-check
+      - run: python3 -m json.tool monitoring/grafana/phoenix.json >/dev/null

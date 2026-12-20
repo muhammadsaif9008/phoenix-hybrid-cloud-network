@@ -1,0 +1,10 @@
+{
+  "incident_id": "fc2082190f1942ca8e751175d5e24657",
+  "component": "hqdns",
+  "detected_at": "2026-12-20T16:26:44.447229+00:00",
+  "status": "escalated",
+  "attempts": 1,
+  "rollback": "completed",
+  "finished_at": "2026-12-20T16:26:49.457399+00:00",
+  "details": "DNS verification failed after starting hqdns."
+}
